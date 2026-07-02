@@ -1,0 +1,39 @@
+
+.title-header {
+    text-align:center;
+    margin-top:0;
+    color:red;
+    font-size:2rem;
+    font-weight: bold;
+}
+.badge-title {
+    background-color:black;
+    color:red;
+    font-size:2rem;
+    margin-top:2rem;
+}
+
+.container-fluid {
+    margin-bottom:20px;
+}
+.card {
+    margin-top:2rem;
+}
+.navbar-brand {
+    color:red;
+    font-weight:bold;
+    font-size:3rem;
+}
+.rounded-pill {
+    background-color:red;
+    color:black;
+}
+.nav-link {
+    font-weight:bold;
+    font-size:20px;
+}
+.post-title {
+    color:black;
+    text-align:center;
+    
+}

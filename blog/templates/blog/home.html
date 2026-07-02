@@ -1,0 +1,36 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+<h2 class="title-header"><span class="badge badge-title">Our Village</span></h2>
+<div class="row">
+{% for post in posts %}
+<div class=" col-md-3">
+<div class="card mb-2 h-100">
+{% if post.image %}
+<img class="card-img-top" style="height:40%"  src="{{ post.image.url }}">
+{% endif %}
+<div class="card-body">
+    <h4 class=" card-title"> {{post.title}}</h4>
+    <p class="card-text p-2"> {{post.content | slice:'200'}}</p>
+    <p class="post-time">{{post.created.date}}</p>
+    <button type="submit" class="btn bg-red">
+        <a href=" {% url 'blog_detail' post.pk %}" style="color:red">
+    read more</a></button>
+</div>
+</div>
+</div>
+{%endfor%}
+</div>
+<div class="row">
+    <div class="col-md-3">
+    <p>
+       <small>
+        {{ post.created.date }} | Categories:
+        {% for category in post.categories.all %}
+    <a href="{% url 'blog_category' category.name %}">
+        {{ category.name }}
+        {% endfor %}
+    </a></small></p>
+</div>
+</div>
+{% endblock content %}

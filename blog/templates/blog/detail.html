@@ -1,0 +1,47 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+{% block post_title %}
+<h2 class="post-title text-center m-2">{{post.title}}</h2>
+{% endblock post_title %}
+ <div class="image-container h-50, w-100 bg-dark">
+ {% if post.image %}
+<img class="post-image mx-auto d-block" src="{{ post.image.url}}" alt="{{post.title}}">
+ {% endif %}
+</div>
+<div class="content mt-4 w-100">
+<small>{{post.created.date}} | Categories:</small>
+    {% for category in post.categories.all %}
+    <a href="{% url 'category' category.name %}">
+     <p> {{category.name}}</p>
+    </a>
+     {%endfor%}
+     <div class="article m-2 p-2">
+     <small>
+        <p></p>{{post.content|linebreaks}}</p>
+     </small>
+     </div>
+</div>
+<div class="comment"></div>
+    <h3 class="text-center">Leave a comment:</h3>
+    <form method="post" class="w-50 mx-auto m-2">
+        {% csrf_token %}
+   <div class="form-author">
+    {{form.author}}
+   </div>
+   <div class="form-body">
+    {{form.body}}
+   </div>
+   <button type="button" class="btn btn-primary m-4">Submit</button>
+</form>
+<h3 class="text-center">Comments:</h3>
+{% for comment  in comments %}
+<p>
+    On {{comment.created.date}} <b>{{ comment.name }}</b> Wrote:
+</p>
+<p>
+    {{ comment.body | linebreaks }}
+</p>
+{% endfor %}
+</div>
+{% endblock content %}
